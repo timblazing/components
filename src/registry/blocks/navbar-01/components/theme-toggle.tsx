@@ -4,7 +4,7 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { MoonIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 const subscribe = () => () => {}
 

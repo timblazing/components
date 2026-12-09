@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 const buttonVariants = cva(
   "font-medium tracking-[-0.01em] transition-[background-color,background-image,--tw-gradient-from,--tw-gradient-to,box-shadow,scale,color] duration-150 not-disabled:not-aria-disabled:active:scale-[0.98] group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent text-[13px] whitespace-nowrap outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:outline-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -35,6 +35,26 @@ const buttonVariants = cva(
   }
 )
 
+// The filled variants paint a gradient (background-image), which would hide a
+// caller's own bg-<color>. For each such class (with its variants, e.g.
+// hover:bg-muted), drop the gradient under the same variants.
+const NOT_A_FILL =
+  /^bg-(linear|radial|conic|none|clip|origin|fixed|local|scroll|repeat|no-repeat|cover|contain|auto|center|top|bottom|left|right|blend|size|position|\[url|\(image)/
+
+function clearGradientFor(className: unknown) {
+  if (typeof className !== "string") return undefined
+  return className
+    .split(/\s+/)
+    .map((token) => {
+      const i = token.lastIndexOf(":")
+      const prefix = token.slice(0, i + 1)
+      const base = token.slice(i + 1).replace(/^!/, "")
+      return base.startsWith("bg-") && !NOT_A_FILL.test(base) ? `${prefix}bg-none` : null
+    })
+    .filter(Boolean)
+    .join(" ")
+}
+
 function Button({
   className,
   variant = "default",
@@ -44,7 +64,7 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, className }), clearGradientFor(className))}
       {...props}
     />
   )
