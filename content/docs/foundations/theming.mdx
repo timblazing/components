@@ -17,7 +17,7 @@ npx shadcn@latest init -b base -p nova
 
 ### Replace the theme variables
 
-Copy the `:root` and `.dark` blocks from this site's [`global.css`](https://github.com/timblazing/components/blob/main/src/app/global.css) into your stylesheet, along with the extra `@theme inline` mappings. The component looks (button fills, fields, pills, menus, modals) live in [`surfaces.css`](https://github.com/timblazing/components/blob/main/src/app/surfaces.css), which reads those tokens:
+Copy the `:root` and `.dark` blocks from this site's [`global.css`](https://github.com/timblazing/components/blob/main/src/app/global.css) into your stylesheet, along with the extra `@theme inline` mappings. The component looks (button fills, fields, pills, menus, modals) are Tailwind classes inside each `src/components/ui` file that read those tokens:
 
 ```css
 @theme inline {

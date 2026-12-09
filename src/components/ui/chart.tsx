@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import * as RechartsPrimitive from "recharts"
 import type { TooltipValueType } from "recharts"
 
@@ -190,7 +190,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "grid min-w-32 items-start gap-1.5 ui-menu rounded-lg px-2.5 py-1.5 text-xs",
+        "grid min-w-32 items-start gap-1.5 border-0 bg-surface-menu text-popover-foreground shadow-(--shadow-menu) rounded-lg px-2.5 py-1.5 text-xs",
         className
       )}
     >

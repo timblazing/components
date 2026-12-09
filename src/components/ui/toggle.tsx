@@ -2,7 +2,7 @@
 
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { cva, type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 const toggleVariants = cva(
   "group/toggle inline-flex items-center justify-center gap-1 rounded-lg text-[13px] font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,box-shadow] outline-none hover:bg-surface-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-pressed:bg-surface-hover aria-pressed:text-foreground data-[state=on]:bg-surface-hover aria-invalid:outline-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -10,7 +10,7 @@ const toggleVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        outline: "ui-field hover:bg-surface-hover",
+        outline: "rounded-field border-[0.5px] border-input bg-surface-field text-foreground shadow-(--shadow-field) transition-[border-color,box-shadow] duration-150 aria-invalid:border-destructive disabled:opacity-50 focus-visible:border-(--edge-check-hover) focus-visible:shadow-[var(--shadow-field),var(--focus-ring)] focus-visible:outline-none hover:bg-surface-hover",
       },
       size: {
         default:

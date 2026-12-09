@@ -4,7 +4,6 @@
 @import 'fumadocs-ui/css/preset.css';
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "./surfaces.css";
 @source "../../node_modules/streamdown/dist/*.js";
 
 @custom-variant dark (&:is(.dark *));
@@ -155,10 +154,10 @@ html > body[data-scroll-locked] {
   --brand-to: #2c57f2;
   --brand-hover-from: #4a73ff;
   --brand-hover-to: #3561f7;
-  --danger-from: #e5533f;
-  --danger-to: #c93d2b;
-  --danger-hover-from: #ec604c;
-  --danger-hover-to: #d24533;
+  --danger-from: #c9402d;
+  --danger-to: #b03020;
+  --danger-hover-from: #d04633;
+  --danger-hover-to: #c43a28;
   --btn-from: #ffffff;
   --btn-to: #f6f6f6;
   --btn-hover-from: #fafafa;
@@ -173,6 +172,7 @@ html > body[data-scroll-locked] {
   --shadow-badge: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.14);
   --modal-bg: #ffffff;
+  --modal-gradient: none;
   --edge-modal: rgb(0 0 0 / 0.08);
   --shadow-modal: inset 0 1px 0 #ffffff, 0 2px 4px -1px rgb(0 0 0 / 0.06), 0 24px 64px -12px rgb(0 0 0 / 0.12);
   --shadow-segment-thumb: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 0.5px rgb(0 0 0 / 0.06);
@@ -276,7 +276,8 @@ html > body[data-scroll-locked] {
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
   --shadow-badge: 0 1px 3px rgb(0 0 0 / 0.35);
   --shadow-menu: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -8px rgb(0 0 0 / 0.6);
-  --modal-bg: linear-gradient(180deg, #161616 50%, #181818);
+  --modal-bg: #161616;
+  --modal-gradient: linear-gradient(180deg, #161616 50%, #181818);
   --edge-modal: rgb(0 0 0 / 0.5);
   --shadow-modal: inset 0 0.8px 0 #2a2a2a, 0 2px 4px -1px rgb(0 0 0 / 0.5), 0 24px 64px -12px rgb(0 0 0 / 0.55);
   --shadow-segment-thumb: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.06);

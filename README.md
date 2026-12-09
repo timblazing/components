@@ -32,7 +32,6 @@ bun run test       # focused interaction and hydration checks
 | --- | --- |
 | `content/docs/{foundations,components,blocks,charts}` | MDX pages. Each folder is a top-level tab. |
 | `src/app/global.css` | Theme tokens. The Foundations pages read values from here. |
-| `src/app/surfaces.css` | Component looks (buttons, fields, pills, menus, modals) built on those tokens. |
 | `src/app/fonts` | Mona Sans and Geist Mono (SIL OFL), loaded in `src/app/fonts.ts`. |
 | `src/components/ui` | shadcn/ui components, installed with the CLI. |
 | `src/components/charts` | Bklit UI chart components, installed from the `@bklit` registry. |

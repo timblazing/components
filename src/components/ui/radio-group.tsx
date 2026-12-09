@@ -2,7 +2,7 @@
 
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
@@ -19,7 +19,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       className={cn(
-        "ui-check group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50",
+        "border-[0.5px] border-(--edge-check) bg-surface-field transition-[border-color,background-color] duration-100 not-data-disabled:not-data-checked:not-data-indeterminate:hover:border-(--edge-check-hover) data-checked:border-transparent data-checked:bg-brand data-checked:text-(--on-solid) data-indeterminate:border-transparent data-indeterminate:bg-brand data-indeterminate:text-(--on-solid) aria-invalid:border-destructive group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}

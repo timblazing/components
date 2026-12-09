@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import { OTPInput, OTPInputContext } from "input-otp"
 import { MinusIcon } from "lucide-react"
 
@@ -54,7 +54,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "ui-field relative flex size-8 items-center justify-center rounded-none text-[13px] outline-none first:rounded-l-(--radius-field) last:rounded-r-(--radius-field) not-first:border-l-0 data-[active=true]:z-10 data-[active=true]:border-(--edge-check-hover) data-[active=true]:shadow-[var(--shadow-field),var(--focus-ring)]",
+        "rounded-field border-[0.5px] border-input bg-surface-field text-foreground shadow-(--shadow-field) transition-[border-color,box-shadow] duration-150 aria-invalid:border-destructive disabled:opacity-50 focus-visible:border-(--edge-check-hover) focus-visible:shadow-[var(--shadow-field),var(--focus-ring)] focus-visible:outline-none relative flex size-8 items-center justify-center rounded-none text-[13px] outline-none first:rounded-l-(--radius-field) last:rounded-r-(--radius-field) not-first:border-l-0 data-[active=true]:z-10 data-[active=true]:border-(--edge-check-hover) data-[active=true]:shadow-[var(--shadow-field),var(--focus-ring)]",
         className
       )}
       {...props}

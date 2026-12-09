@@ -4,7 +4,7 @@ import * as React from "react"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
 import { type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 
 import { toggleVariants } from "@/components/ui/toggle"
 
@@ -42,7 +42,7 @@ function ToggleGroup({
       data-orientation={orientation}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg data-[spacing=0]:ui-track data-[spacing=0]:p-[3px] data-vertical:flex-col data-vertical:items-stretch",
+        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg data-[spacing=0]:rounded-[12px] data-[spacing=0]:bg-(--surface-track) data-[spacing=0]:shadow-[inset_0_0_0_1px_var(--border)] data-[spacing=0]:p-[3px] data-vertical:flex-col data-vertical:items-stretch",
         className
       )}
       {...props}
@@ -72,7 +72,7 @@ function ToggleGroupItem({
       data-size={context.size || size}
       data-spacing={context.spacing}
       className={cn(
-        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-[9px] group-data-[spacing=0]/toggle-group:border-transparent group-data-[spacing=0]/toggle-group:bg-transparent group-data-[spacing=0]/toggle-group:shadow-none group-data-[spacing=0]/toggle-group:aria-pressed:ui-thumb group-data-[spacing=0]/toggle-group:data-[state=on]:ui-thumb group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5",
+        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-[9px] group-data-[spacing=0]/toggle-group:border-transparent group-data-[spacing=0]/toggle-group:bg-transparent group-data-[spacing=0]/toggle-group:shadow-none group-data-[spacing=0]/toggle-group:aria-pressed:rounded-[9px] group-data-[spacing=0]/toggle-group:aria-pressed:bg-(--surface-thumb) group-data-[spacing=0]/toggle-group:aria-pressed:shadow-(--shadow-segment-thumb) group-data-[spacing=0]/toggle-group:data-[state=on]:rounded-[9px] group-data-[spacing=0]/toggle-group:data-[state=on]:bg-(--surface-thumb) group-data-[spacing=0]/toggle-group:data-[state=on]:shadow-(--shadow-segment-thumb) group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5",
         toggleVariants({
           variant: context.variant || variant,
           size: context.size || size,
