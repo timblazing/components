@@ -37,6 +37,7 @@ bun run test       # focused interaction and hydration checks
 | `src/components/charts` | Bklit UI chart components, installed from the `@bklit` registry. |
 | `src/registry/charts` | Chart previews (shadcn gallery and Bklit examples), one default export per file. |
 | `src/registry/blocks` | Full-page blocks, rendered at `/view/<name>` and embedded in an iframe. |
+| `src/registry/blocks/proj-layout` | Workspace blocks from proj. The registry build publishes their install bundle at `/r/proj-workspace.json`. |
 | `scripts/registry.mjs` | Generates the lazy preview index (`src/registry/__index__.tsx`). |
 
 Use a preview in MDX with `<ComponentPreview name="chart-area-default" />` or `<BlockPreview name="dashboard-01" />`. Credit a library with `sources` frontmatter (libraries are listed in `src/lib/libraries.ts`); the page header links to it.

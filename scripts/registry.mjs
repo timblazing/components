@@ -1,10 +1,11 @@
 import { watch } from 'node:fs';
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 
 // Generates src/registry/__index__.tsx: a lazy component per chart,
 // so a docs page only loads the previews it renders. `--watch` regenerates on change.
 const root = new URL('../src/registry/', import.meta.url);
 const dirs = ['charts', 'examples'];
+const workspace = 'blocks/proj-layout';
 
 async function entries(dir) {
   const files = (await readdir(new URL(dir, root))).filter((f) => f.endsWith('.tsx')).sort();
@@ -36,12 +37,39 @@ ${lines.join('\n')}
 `;
 }
 
+async function writeIfChanged(target, content) {
+  const current = await readFile(target, 'utf8').catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (current !== content) await writeFile(target, content);
+}
+
+async function generateWorkspaceItem() {
+  const output = new URL('../public/r/', import.meta.url);
+  const files = await Promise.all([
+    { path: 'blocks.tsx', type: 'registry:component', target: 'components/proj-workspace/blocks.tsx' },
+    { path: 'workspace.css', type: 'registry:file', target: 'components/proj-workspace/workspace.css' },
+  ].map(async (file) => ({
+    ...file,
+    content: await readFile(new URL(`${workspace}/${file.path}`, root), 'utf8'),
+  })));
+  await mkdir(output, { recursive: true });
+  await writeIfChanged(new URL('proj-workspace.json', output), JSON.stringify({
+    $schema: 'https://ui.shadcn.com/schema/registry-item.json',
+    name: 'proj-workspace',
+    type: 'registry:block',
+    title: 'Workspace layout',
+    description: 'Page layouts, tiles, status strips, and tables from proj.',
+    dependencies: ['cn', 'lucide-react'],
+    files,
+  }, null, 2) + '\n');
+}
+
 async function generate() {
   const all = (await Promise.all(dirs.map(entries))).flat();
   const target = new URL('__index__.tsx', root);
   const out = render(all);
-  const current = await readFile(target, 'utf8').catch(() => '');
-  if (current !== out) await writeFile(target, out);
+  await Promise.all([writeIfChanged(target, out), generateWorkspaceItem()]);
   console.log(`registry: ${all.length} previews`);
 }
 
@@ -49,7 +77,7 @@ await generate();
 
 if (process.argv.includes('--watch')) {
   let timer;
-  for (const dir of dirs) {
+  for (const dir of [...dirs, workspace]) {
     watch(new URL(dir, root), () => {
       clearTimeout(timer);
       timer = setTimeout(() => generate().catch((error) => console.error(error.message)), 100);

@@ -30,3 +30,4 @@ output/
 
 # generated
 /src/registry/__index__.tsx
+/public/r/proj-workspace.json

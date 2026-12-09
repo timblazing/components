@@ -1,0 +1,63 @@
+/* Colours used by the workspace blocks. Inherit from the Page wrapper. */
+
+[data-proj-workspace] {
+  --ui-chart-hot: #ef4444;
+  --ui-chart-idle: #d4d4d4;
+  --ui-chart-idle-hover: #c4c4c4;
+  --ui-chart-warn: #d4900f;
+  --ui-ring: #1c4bb0;
+  --ui-text-muted: #6b6b66;
+  --workspace-bg-card: #ffffff;
+  --workspace-bg-hover: #f5f5f5;
+  --workspace-bg-main: #ffffff;
+  --workspace-bg-tray: #f6f6f6;
+  --workspace-bg-tray-body: #ffffff;
+  --workspace-blue: #3361ff;
+  --workspace-deploying: #1f7ae0;
+  --workspace-down: #d6402f;
+  --workspace-edge: #e6e6e6;
+  --workspace-edge-card: #e3e3e3;
+  --workspace-edge-cell: #ececec;
+  --workspace-edge-tabs: #e6e6e6;
+  --workspace-edge-tray: #e3e3e3;
+  --workspace-edge-tray-body: #e3e3e3;
+  --workspace-fg-muted: #767676;
+  --workspace-fg-primary: #151515;
+  --workspace-fg-secondary: #3d3d3d;
+  --workspace-fg-tertiary: #5e5e5e;
+  --workspace-live: #1f9d4f;
+  --workspace-pending: #c56a12;
+  --workspace-shadow-card: 0 1px 2px rgb(0 0 0 / 0.08);
+  --workspace-tray-lip: rgb(0 0 0 / 0.06);
+}
+
+.dark [data-proj-workspace],
+[data-proj-workspace].dark {
+  --ui-chart-hot: #f87171;
+  --ui-chart-idle: #4d4d4d;
+  --ui-chart-idle-hover: #5a5a5a;
+  --ui-chart-warn: #f5a833;
+  --ui-ring: #6a9bff;
+  --ui-text-muted: #a4a4a4;
+  --workspace-bg-card: #1a1a1a;
+  --workspace-bg-hover: #1e1e1e;
+  --workspace-bg-main: #181818;
+  --workspace-bg-tray: #1f1f1f;
+  --workspace-bg-tray-body: #181818;
+  --workspace-deploying: #3b9cff;
+  --workspace-down: #f0695a;
+  --workspace-edge: #222222;
+  --workspace-edge-card: #282828;
+  --workspace-edge-cell: #232323;
+  --workspace-edge-tabs: #242424;
+  --workspace-edge-tray: #2b2b2b;
+  --workspace-edge-tray-body: #2a2a2a;
+  --workspace-fg-muted: #808080;
+  --workspace-fg-primary: #ededed;
+  --workspace-fg-secondary: #b4b4b4;
+  --workspace-fg-tertiary: #9a9a9a;
+  --workspace-live: #3ec46d;
+  --workspace-pending: #f0943c;
+  --workspace-shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
+  --workspace-tray-lip: rgb(0 0 0 / 0.35);
+}

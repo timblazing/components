@@ -6,6 +6,9 @@
   "pages": [
     "index",
     "---Application---",
+    "proj-layout",
+    "proj-data",
+    "proj-status",
     "dashboard",
     "navbar",
     "sidebar",
