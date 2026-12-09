@@ -1,6 +1,6 @@
 # blasingame.dev
 
-My personal design system: foundations, components, blocks, and charts, built on [shadcn/ui](https://ui.shadcn.com) (Base UI, `base-nova` style) and documented with [Fumadocs](https://fumadocs.dev).
+My personal design system: foundations, components, blocks, and charts, with the proj look (Mona Sans, a warm neutral palette, one blue accent), built on [shadcn/ui](https://ui.shadcn.com) (Base UI, `base-nova` style) and documented with [Fumadocs](https://fumadocs.dev).
 
 ## Screenshots
 
@@ -32,6 +32,8 @@ bun run test       # focused interaction and hydration checks
 | --- | --- |
 | `content/docs/{foundations,components,blocks,charts}` | MDX pages. Each folder is a top-level tab. |
 | `src/app/global.css` | Theme tokens. The Foundations pages read values from here. |
+| `src/app/surfaces.css` | Component looks (buttons, fields, pills, menus, modals) built on those tokens. |
+| `src/app/fonts` | Mona Sans and Geist Mono (SIL OFL), loaded in `src/app/fonts.ts`. |
 | `src/components/ui` | shadcn/ui components, installed with the CLI. |
 | `src/components/charts` | Bklit UI chart components, installed from the `@bklit` registry. |
 | `src/registry/charts` | Chart previews (shadcn gallery and Bklit examples), one default export per file. |

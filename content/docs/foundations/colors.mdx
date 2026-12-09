@@ -1,9 +1,9 @@
 ---
 title: Colors
-description: Neutral surfaces with color reserved for status and data.
+description: Warm neutral surfaces, one blue accent, and color reserved for status and data.
 ---
 
-The palette is shadcn/ui **neutral** in OKLCH. Each swatch shows the light value on the left and the dark value on the right. Click a swatch to copy its `var()`.
+The palette is warm neutrals in hex (`#151515` ink, `#e7e7e4` hairlines, white or `#181818` frames) with one blue accent, `#1c4bb0` in light mode and `#6a9bff` in dark. Each swatch shows the light value on the left and the dark value on the right. Click a swatch to copy its `var()`.
 
 ## Surfaces
 
@@ -13,13 +13,13 @@ The canvas and the layers that sit on it.
 
 ## Interactive
 
-Primary actions, secondary actions, and quiet hover states.
+`--primary` is near-black in light mode and white in dark. Solid buttons, switches, and checkboxes use the blue gradient from `--brand-*` instead.
 
 <ColorGrid tokens={['primary', 'primary-foreground', 'secondary', 'secondary-foreground', 'accent', 'accent-foreground', 'muted', 'muted-foreground']} />
 
 ## Lines
 
-Borders, input outlines, and focus rings. `--border-strong` is for rules that need to hold up next to a `--muted` fill.
+Borders, input outlines, and the blue focus ring. `--border-strong` is for rules that need to hold up next to a `--muted` fill.
 
 <ColorGrid tokens={['border', 'border-strong', 'input', 'ring']} />
 
@@ -31,7 +31,7 @@ The only hues in the interface. Use them for meaning, never decoration.
 
 ## Charts
 
-A five-step neutral ramp, darkest first in light mode and lightest first in dark mode, so the first series always has the most contrast. See [Charts](/charts).
+Blue leads, followed by green, purple, amber, and cyan. `--chart-6` (rose) is available for a sixth series. See [Charts](/charts).
 
 <ColorGrid tokens={['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5']} />
 
@@ -57,4 +57,4 @@ Every surface token has a matching foreground. Use them together.
 - Do use the semantic utilities (`bg-card`, `text-muted-foreground`), not raw palette classes like `bg-neutral-900`.
 - Do pair every surface with its foreground token.
 - Don't use status colors for emphasis or decoration.
-- Don't add gradients.
+- Don't add gradients beyond the built-in button fills.
