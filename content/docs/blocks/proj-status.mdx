@@ -1,0 +1,35 @@
+---
+title: Workspace status
+description: Headline numbers, notices and empty states for the workspace.
+---
+
+These blocks are included in the [Workspace layout](/blocks/proj-layout) installation.
+
+## Stat strip
+
+Use `StatStrip` in a `Tile` for a small set of headline numbers. It uses two columns in a narrow container and four in a wide one. Each stat can have a suffix, a footer, a status dot or a link.
+
+```tsx
+<Tile title="Overview">
+  <StatStrip stats={[
+    { label: "Projects", value: 4, foot: "All active", dot: "green" },
+    { label: "Pull requests", value: 3, href: "/pulls" },
+  ]} />
+</Tile>
+```
+
+## Notice and empty state
+
+Give a `Notice` an action label and either an `href` or an `onClick`. Use `tone="amber"` when the notice needs attention.
+
+```tsx
+<Notice title="Preview ready" detail="Atlas" action="Open preview" href="/preview" />
+```
+
+Use `EmptyState` when a section has no results. Pass an action only when there is something the reader can do from there.
+
+```tsx
+<Tile title="Alerts">
+  <EmptyState>No alerts.</EmptyState>
+</Tile>
+```

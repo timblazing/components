@@ -1,0 +1,44 @@
+---
+title: Workspace layout
+description: The page, tiles and rows used in proj.
+full: true
+---
+
+<BlockPreview name="proj-layout" height={700} />
+
+Install the workspace blocks and their light and dark theme values in a React project configured for shadcn and Tailwind CSS v4.
+
+```npm
+npx shadcn@latest add https://components.blasingame.dev/r/proj-workspace.json
+```
+
+```tsx
+import { Page, PageHeader, RowText, SectionLabel, Tile, TileRow } from "@/components/proj-workspace/blocks";
+
+export function Projects() {
+  return (
+    <Page>
+      <PageHeader title="Projects" description="Active projects." />
+      <SectionLabel aside="1 active">Projects</SectionLabel>
+      <Tile>
+        <TileRow href="/projects/atlas">
+          <RowText title="Atlas" detail="Team planning" />
+        </TileRow>
+      </Tile>
+    </Page>
+  );
+}
+```
+
+| Block | Use |
+| --- | --- |
+| `Page` | Standard page padding, with more room in a wide container. |
+| `PageHeader` | A title, one optional description and optional actions. |
+| `Tile` | A framed section for rows, tables or charts. A title gives the region an accessible name. |
+| `TileRow` | A link with `href`, a button with `onClick`, or a static row. Set `selected` for the current item. |
+| `RowText` | A row label with an optional muted detail. |
+| `SectionLabel` | A small group label with an optional count in `aside`. |
+
+`Page` provides the theme and a container for responsive spacing. To use a block on its own, wrap it in an element with `data-proj-workspace`. The workspace follows the site's `.dark` class and inherits its font.
+
+See [Workspace tables and charts](/blocks/proj-data) and [Workspace status](/blocks/proj-status) for composition examples.

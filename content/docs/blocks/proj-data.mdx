@@ -1,0 +1,36 @@
+---
+title: Workspace tables and charts
+description: Dense tables and percentage bars for the workspace.
+---
+
+These blocks are included in the [Workspace layout](/blocks/proj-layout) installation.
+
+## Data table
+
+Put `DataTable` inside a `Tile`. Pass `Th` cells in `head` and `Tr` rows with `Td` cells as children. Mark the first cell of each row with `first` for the wider inset. Use `label` to name the table and `sort` on a header to report its sort state.
+
+```tsx
+<Tile title="Deployments">
+  <DataTable label="Deployments" head={<><Th first>Project</Th><Th>Status</Th></>}>
+    <Tr>
+      <Td first>Atlas</Td>
+      <Td>Ready</Td>
+    </Tr>
+  </DataTable>
+</Tile>
+```
+
+Give a row `onClick` when it opens a detail view. It responds to Enter and Space when focused. Controls inside the row keep their own actions.
+
+## Bar chart
+
+Use `BarChart` for a short list of percentages. The default thresholds are 60% for amber and 85% for red. Supply `format` to change the labels and `empty` to change the message when there are no readings.
+
+```tsx
+<Tile title="Runner usage">
+  <BarChart bars={[
+    { key: "atlas", label: "Atlas", value: 38 },
+    { key: "harbor", label: "Harbor", value: 71 },
+  ]} />
+</Tile>
+```

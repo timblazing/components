@@ -9,6 +9,7 @@ export interface Block {
 }
 
 export const blocks = {
+  'proj-layout': { title: 'Workspace layout', load: () => import('./blocks/proj-layout/page') },
   'dashboard-01': { title: 'Dashboard', load: () => import('./blocks/dashboard-01/page') },
   'blocks-so-dashboard-01': { title: 'Dashboard with Revenue and Customers', load: () => import('./blocks/blocks-so-dashboard-01/page') },
   'navbar-01': { title: 'Navbar', load: () => import('./blocks/navbar-01/page') },
