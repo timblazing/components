@@ -7,7 +7,7 @@ Everything on this site — components, blocks, and charts — is built on [shad
 
 <Cards>
   <Card title="Colors" href="/foundations/colors" description="Neutral surfaces with color reserved for status." />
-  <Card title="Typography" href="/foundations/typography" description="Geist for display and UI, Geist Mono for code." />
+  <Card title="Typography" href="/foundations/typography" description="Mona Sans for UI, Geist Mono for code." />
   <Card title="Spacing" href="/foundations/spacing" description="A 4px grid and the Tailwind scale." />
   <Card title="Radius" href="/foundations/radius" description="One base radius, derived steps." />
   <Card title="Elevation" href="/foundations/elevation" description="Depth from surfaces and borders, not shadows." />
@@ -19,7 +19,7 @@ Read [Reusable patterns](/foundations/patterns) before composing a new screen. I
 ## Principles
 
 - **Tokens, not values.** Use semantic tokens (`bg-card`, `text-muted-foreground`, `border-border`) so both themes work without overrides.
-- **Color means something.** The palette is neutral. Color is reserved for status — success, warning, error, information — and for data.
+- **Color means something.** The palette is warm neutral with one blue accent. Color is otherwise reserved for status — success, warning, error, information — and for data.
 - **Hairlines over shadows.** Separate layers with 1px borders and a step in surface color. Shadows are for things that float: menus, popovers, dialogs.
 - **Compose, don't fork.** Build from the components in `components/ui`. If something is missing, compose it from what exists before writing a new primitive.
 - **Light and dark are equals.** Both follow the system preference and get the same care.

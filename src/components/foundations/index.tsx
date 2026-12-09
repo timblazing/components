@@ -48,13 +48,13 @@ export function ColorPairs({ pairs }: { pairs: [surface: string, text: string][]
 }
 
 const typeScale = [
-  { name: 'Display', className: 'font-display text-5xl leading-none tracking-[-0.05em] sm:text-6xl', spec: 'Geist · 48–72 · 500 · −0.05em', sample: 'Build it once.' },
-  { name: 'Heading 1', className: 'font-display text-4xl leading-tight tracking-[-0.04em]', spec: 'Geist · 36 · 500 · −0.04em', sample: 'Foundations first' },
-  { name: 'Heading 2', className: 'text-2xl font-semibold tracking-tight', spec: 'Geist · 24 · 600 · −0.025em', sample: 'Components that compose' },
-  { name: 'Heading 3', className: 'text-xl font-semibold tracking-tight', spec: 'Geist · 20 · 600', sample: 'Blocks and charts' },
-  { name: 'Body', className: 'text-base leading-7', spec: 'Geist · 16 · 400 · 1.75', sample: 'Every surface, control, and chart pulls from the same tokens, so both themes stay in step without per-component overrides.' },
-  { name: 'Small', className: 'text-sm leading-6', spec: 'Geist · 14 · 400', sample: 'Used inside panels, tables, and menus.' },
-  { name: 'Caption', className: 'text-xs text-muted-foreground', spec: 'Geist · 12 · 400', sample: 'Updated 2 minutes ago' },
+  { name: 'Display', className: 'font-display text-5xl leading-none tracking-[-0.05em] sm:text-6xl', spec: 'Mona Sans · 48–72 · 500 · −0.05em', sample: 'Build it once.' },
+  { name: 'Heading 1', className: 'font-display text-4xl leading-tight tracking-[-0.04em]', spec: 'Mona Sans · 36 · 500 · −0.04em', sample: 'Foundations first' },
+  { name: 'Heading 2', className: 'text-2xl font-semibold tracking-tight', spec: 'Mona Sans · 24 · 600 · −0.025em', sample: 'Components that compose' },
+  { name: 'Heading 3', className: 'text-xl font-semibold tracking-tight', spec: 'Mona Sans · 20 · 600', sample: 'Blocks and charts' },
+  { name: 'Body', className: 'text-base leading-7', spec: 'Mona Sans · 16 · 400 · 1.75', sample: 'Every surface, control, and chart pulls from the same tokens, so both themes stay in step without per-component overrides.' },
+  { name: 'Small', className: 'text-sm leading-6', spec: 'Mona Sans · 14 · 400', sample: 'Used inside panels, tables, and menus.' },
+  { name: 'Caption', className: 'text-xs text-muted-foreground', spec: 'Mona Sans · 12 · 400', sample: 'Updated 2 minutes ago' },
   { name: 'Mono', className: 'font-mono text-[13px] tabular-nums', spec: 'Geist Mono · 13 · tabular', sample: '0123456789  96.8%  --border' },
 ];
 
@@ -76,8 +76,8 @@ export function TypeScale() {
 
 export function FontFamilies() {
   const families = [
-    { name: 'Display', token: '--font-display', className: 'font-display', stack: 'Geist, system-ui, sans-serif', use: 'Page titles and hero type only.' },
-    { name: 'Sans', token: '--font-sans', className: 'font-sans', stack: 'Geist, system-ui, sans-serif', use: 'Everything else: UI, body, labels.' },
+    { name: 'Display', token: '--font-display', className: 'font-display', stack: 'Mona Sans, system-ui, sans-serif', use: 'Page titles and hero type only.' },
+    { name: 'Sans', token: '--font-sans', className: 'font-sans', stack: 'Mona Sans, system-ui, sans-serif', use: 'Everything else: UI, body, labels.' },
     { name: 'Mono', token: '--font-mono', className: 'font-mono', stack: 'Geist Mono, ui-monospace, monospace', use: 'Code, tokens, measurements.' },
   ];
   return (
@@ -115,9 +115,9 @@ export function SpacingScale() {
 export function RadiusScale() {
   const radii = [
     { name: 'sm', value: 'calc(var(--radius) * 0.6)', px: '4.8px', use: 'Checkboxes, kbd' },
-    { name: 'md', value: 'calc(var(--radius) * 0.8)', px: '6.4px', use: 'Menu items, small controls' },
-    { name: 'lg', value: 'var(--radius)', px: '8px', use: 'Buttons, inputs, tabs' },
-    { name: 'xl', value: 'calc(var(--radius) * 1.4)', px: '11.2px', use: 'Cards, dialogs, popovers' },
+    { name: 'md', value: 'calc(var(--radius) * 0.8)', px: '6.4px', use: 'Small buttons, tooltips' },
+    { name: 'lg', value: 'var(--radius)', px: '8px', use: 'Buttons, menu items, tabs' },
+    { name: 'xl', value: 'calc(var(--radius) * 1.4)', px: '11.2px', use: 'Menus and popovers' },
     { name: '2xl', value: 'calc(var(--radius) * 1.8)', px: '14.4px', use: 'Feature surfaces' },
     { name: 'full', value: '9999px', px: '∞', use: 'Avatars, badges, switches' },
   ];
